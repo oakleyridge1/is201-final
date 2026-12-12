@@ -1,0 +1,47 @@
+/* Oakley Ridge, Section 001, December 3, 2026 */
+#header {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 80px;
+    background-color: navy;
+    color: white;
+}
+
+#left {
+    position: absolute;
+    top: 80px;
+    left: 0;
+    width: 150px;
+    bottom: 40px;
+    background-color: lightgray;
+}
+
+#content {
+    position: absolute;
+    top: 80px;
+    left: 150px;
+    right: 150px;
+    bottom: 40px;
+    background-color: white;
+}
+
+#right {
+    position: absolute;
+    top: 80px;
+    right: 0;
+    width: 150px;
+    bottom: 40px;
+    background-color: lightblue;
+}
+
+#footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 40px;
+    background-color: black;
+    color: white;
+}

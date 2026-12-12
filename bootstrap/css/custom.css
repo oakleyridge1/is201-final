@@ -1,0 +1,6 @@
+.img-profile {
+    width: 10rem;
+    height: 10rem;
+    object-fit: cover;
+    object-position: top;
+}

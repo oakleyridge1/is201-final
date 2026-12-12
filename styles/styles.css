@@ -1,0 +1,142 @@
+/* Custom CSS 2 - styles for the scratch page (index.html) */
+
+body {
+    background-color: #eef2f7;
+    color: #1b2a41;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+}
+
+h1, h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #1b2a41;
+}
+
+a {
+    color: #0b5cad;
+}
+
+a:hover {
+    color: #b3261e;
+}
+
+/* Header */
+#header {
+    background-color: #1b2a41;
+    color: #ffffff;
+    padding: 2.5rem 1rem 1.5rem 1rem;
+    text-align: center;
+}
+
+#header h1 {
+    color: #ffffff;
+    font-size: 2.5rem;
+    margin: 0;
+}
+
+.tagline {
+    color: #ffd166;
+    font-size: 1.2rem;
+    margin: 0.5rem 0 1rem 0;
+}
+
+.nav a {
+    color: #ffffff;
+    display: inline-block;
+    font-weight: bold;
+    margin: 0.3rem 0.8rem;
+    text-decoration: none;
+}
+
+.nav a:hover {
+    color: #ffd166;
+    text-decoration: underline;
+}
+
+/* Content boxes */
+.section {
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(27, 42, 65, 0.15);
+    margin: 1.5rem auto;
+    max-width: 900px;
+    padding: 1.5rem;
+    width: 90%;
+}
+
+.intro-flex {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.intro-flex img {
+    border-radius: 10px;
+    max-width: 100%;
+    width: 280px;
+}
+
+.intro-flex div {
+    flex: 1;
+    min-width: 240px;
+}
+
+ol > li {
+    font-weight: bold;
+    margin-bottom: 0.8rem;
+}
+
+ul li {
+    font-weight: normal;
+}
+
+/* Video */
+.video-wrap {
+    height: 0;
+    padding-bottom: 56.25%;
+    position: relative;
+}
+
+.video-wrap iframe {
+    border: 0;
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 100%;
+}
+
+.credit {
+    color: #4a5568;
+    font-size: 0.9rem;
+}
+
+/* Web app section */
+.highlight {
+    background-color: #fff4d6;
+    border-left: 8px solid #c0392b;
+}
+
+.button {
+    background-color: #c0392b;
+    border-radius: 6px;
+    color: #ffffff;
+    display: inline-block;
+    font-weight: bold;
+    padding: 0.7rem 1.2rem;
+    text-decoration: none;
+}
+
+.button:hover {
+    background-color: #8e1f14;
+    color: #ffffff;
+}
+
+/* Footer */
+#footer {
+    color: #1b2a41;
+    padding: 1.5rem 1rem 2.5rem 1rem;
+    text-align: center;
+}

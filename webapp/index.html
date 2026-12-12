@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lift Calculator | Oakley Ridge</title>
+    <style>
+        body { background-color: #eef2f7; color: #1b2a41; font-family: Arial, Helvetica, sans-serif; line-height: 1.5; margin: 0; }
+        header { background-color: #1b2a41; color: #ffffff; padding: 2rem 1rem 1.2rem 1rem; text-align: center; }
+        header h1 { font-family: Georgia, "Times New Roman", serif; margin: 0; }
+        header p { color: #ffd166; margin: 0.4rem 0 0.8rem 0; }
+        nav a { color: #ffffff; display: inline-block; font-weight: bold; margin: 0.3rem 0.8rem; }
+        nav a:hover { color: #ffd166; }
+        main { margin: 0 auto; max-width: 800px; padding: 0 1rem 2rem 1rem; }
+        .card { background: #ffffff; border-radius: 10px; box-shadow: 0 2px 8px rgba(27,42,65,0.15); margin: 1.2rem 0; padding: 1.2rem 1.5rem; }
+        .card h2 { font-family: Georgia, "Times New Roman", serif; margin-top: 0; }
+        .row { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 0.8rem; }
+        .row label { display: flex; flex-direction: column; font-weight: bold; font-size: 0.9rem; }
+        input, select { border: 1px solid #8a94a6; border-radius: 6px; font-size: 1rem; margin-top: 0.25rem; padding: 0.5rem; }
+        button { background-color: #c0392b; border: 0; border-radius: 6px; color: #ffffff; cursor: pointer; font-size: 1rem; font-weight: bold; padding: 0.6rem 1.1rem; }
+        button:hover { background-color: #8e1f14; }
+        button.secondary { background-color: #1b2a41; }
+        button.secondary:hover { background-color: #34496b; }
+        button.small { font-size: 0.85rem; padding: 0.3rem 0.7rem; }
+        .big { font-size: 2rem; font-weight: bold; color: #c0392b; }
+        .msg { font-weight: bold; margin: 0.6rem 0; }
+        .good { color: #1b6b3a; }
+        .warn { color: #8a5a00; }
+        table { border-collapse: collapse; margin-top: 0.6rem; width: 100%; }
+        th, td { border-bottom: 1px solid #d5dbe5; padding: 0.4rem; text-align: left; }
+        th { background-color: #eef2f7; }
+
+        /* Barbell picture */
+        .barbell { align-items: center; display: flex; margin: 1rem 0; min-height: 130px; overflow-x: auto; padding: 0.5rem 0; }
+        .collar { background: #8a94a6; border-radius: 3px; flex-shrink: 0; height: 28px; width: 14px; }
+        .sleeve { background: #b8c0cc; flex-shrink: 0; height: 14px; width: 30px; }
+        .plates { align-items: center; display: flex; gap: 2px; }
+        .plate { align-items: center; border-radius: 4px; color: #ffffff; display: flex; flex-shrink: 0; font-size: 0.75rem; font-weight: bold; justify-content: center; width: 22px; }
+        .bar-end { background: #b8c0cc; flex-shrink: 0; height: 14px; width: 60px; }
+        .p45 { background: #1f5fbf; }
+        .p35 { background: #e0a800; color: #1b2a41; }
+        .p25 { background: #2e7d4f; }
+        .p10 { background: #5b6573; }
+        .p5 { background: #c0392b; }
+        .p2-5 { background: #6f42c1; }
+        .empty { color: #4a5568; margin: 0.4rem 0; }
+        ul.log { list-style: none; padding: 0; }
+        ul.log li { border-bottom: 1px solid #d5dbe5; padding: 0.5rem 0; }
+        .badge { background: #ffd166; border-radius: 4px; color: #1b2a41; font-size: 0.75rem; font-weight: bold; margin-left: 0.4rem; padding: 0.1rem 0.4rem; }
+        footer { color: #4a5568; padding-bottom: 2rem; text-align: center; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Lift Calculator</h1>
+    <p>Estimate your one-rep max, load the bar, and log your PRs.</p>
+    <nav>
+        <a href="../index.html">&larr; Back to My Lifting Journey</a>
+        <a href="../bootstrap/index.html">My Resume</a>
+    </nav>
+</header>
+
+<main>
+
+    <!-- Step 1 -->
+    <section class="card">
+        <h2>1. Estimate your one-rep max</h2>
+        <p>Enter a recent set. The app uses the Epley formula: weight &times; (1 + reps &divide; 30).</p>
+        <form id="rmForm">
+            <div class="row">
+                <label>Lift
+                    <select id="liftName">
+                        <option>Squat</option>
+                        <option>Bench Press</option>
+                        <option>Deadlift</option>
+                        <option>Overhead Press</option>
+                    </select>
+                </label>
+                <label>Weight lifted (lb)
+                    <input type="number" id="weight" min="1" max="1500" step="any" required>
+                </label>
+                <label>Reps completed
+                    <input type="number" id="reps" min="1" max="30" step="1" required>
+                </label>
+            </div>
+            <button type="submit">Calculate</button>
+        </form>
+        <p class="msg warn" id="rmError"></p>
+        <div id="rmResult"></div>
+    </section>
+
+    <!-- Step 2 -->
+    <section class="card">
+        <h2>2. Load the bar</h2>
+        <p>Enter the total weight you want on the bar. The app shows the plates to load on each side. You can also click Load in the table above.</p>
+        <div class="row">
+            <label>Target weight (lb)
+                <input type="number" id="target" min="1" max="1500" step="any" value="225">
+            </label>
+            <label>Bar weight
+                <select id="barWeight">
+                    <option value="45">45 lb (men's bar)</option>
+                    <option value="35">35 lb (women's bar)</option>
+                </select>
+            </label>
+        </div>
+        <button type="button" id="plateBtn">Show plates</button>
+        <p class="msg" id="plateMsg"></p>
+        <div class="barbell" id="barbell" aria-label="Barbell with plates"></div>
+        <p id="plateList"></p>
+    </section>
+
+    <!-- Step 3 -->
+    <section class="card">
+        <h2>3. Personal record log</h2>
+        <p>Save your last calculated set. The log is saved in this browser, so it will still be here next time.</p>
+        <button type="button" id="saveBtn">Save last result to my log</button>
+        <button type="button" class="secondary" id="clearBtn">Clear log</button>
+        <p class="msg" id="logMsg"></p>
+        <ul class="log" id="logList"></ul>
+    </section>
+
+</main>
+
+<footer>
+    <p>Built with help from AI for IS 201 at BYU. <a href="../index.html">Back to My Lifting Journey</a></p>
+</footer>
+
+<script>
+    var lastResult = null;
+    var PLATES = [45, 35, 25, 10, 5, 2.5];
+    var STORAGE_KEY = "oakleyLiftLog";
+
+    function estimate1RM(weight, reps) {
+        if (reps === 1) { return weight; }
+        return weight * (1 + reps / 30);
+    }
+
+    function roundTo(value, step) {
+        return Math.round(value / step) * step;
+    }
+
+    function clearElement(el) {
+        while (el.firstChild) { el.removeChild(el.firstChild); }
+    }
+
+    function makeEl(tag, text, className) {
+        var el = document.createElement(tag);
+        if (text !== undefined) { el.textContent = text; }
+        if (className) { el.className = className; }
+        return el;
+    }
+
+    /* ---------- Step 1: one-rep max ---------- */
+    document.getElementById("rmForm").addEventListener("submit", function (event) {
+        event.preventDefault();
+        var errorBox = document.getElementById("rmError");
+        var resultBox = document.getElementById("rmResult");
+        errorBox.textContent = "";
+        clearElement(resultBox);
+
+        var lift = document.getElementById("liftName").value;
+        var weight = parseFloat(document.getElementById("weight").value);
+        var reps = parseInt(document.getElementById("reps").value, 10);
+
+        if (!(weight > 0) || !(reps >= 1)) {
+            errorBox.textContent = "Please enter a weight and a number of reps.";
+            return;
+        }
+        if (reps > 12) {
+            errorBox.textContent = "Heads up: estimates are most accurate for sets of 12 reps or fewer.";
+        }
+
+        var oneRM = Math.round(estimate1RM(weight, reps));
+        lastResult = { lift: lift, weight: weight, reps: reps, e1rm: oneRM };
+
+        resultBox.appendChild(makeEl("p", "Estimated one-rep max for " + lift + ":"));
+        resultBox.appendChild(makeEl("p", oneRM + " lb", "big"));
+
+        var table = document.createElement("table");
+        var head = document.createElement("tr");
+        ["% of max", "Weight", ""].forEach(function (h) { head.appendChild(makeEl("th", h)); });
+        table.appendChild(head);
+
+        [95, 90, 85, 80, 75, 70, 65, 60].forEach(function (pct) {
+            var w = roundTo(oneRM * pct / 100, 5);
+            var row = document.createElement("tr");
+            row.appendChild(makeEl("td", pct + "%"));
+            row.appendChild(makeEl("td", w + " lb"));
+            var cell = document.createElement("td");
+            var btn = makeEl("button", "Load", "small secondary");
+            btn.type = "button";
+            btn.addEventListener("click", function () {
+                document.getElementById("target").value = w;
+                showPlates();
+                document.getElementById("barbell").scrollIntoView({ behavior: "smooth", block: "center" });
+            });
+            cell.appendChild(btn);
+            row.appendChild(cell);
+            table.appendChild(row);
+        });
+        resultBox.appendChild(table);
+    });
+
+    /* ---------- Step 2: plate calculator ---------- */
+    function showPlates() {
+        var target = parseFloat(document.getElementById("target").value);
+        var bar = parseFloat(document.getElementById("barWeight").value);
+        var msg = document.getElementById("plateMsg");
+        var barbell = document.getElementById("barbell");
+        var list = document.getElementById("plateList");
+        clearElement(barbell);
+        list.textContent = "";
+        msg.className = "msg";
+
+        if (!(target > 0)) {
+            msg.textContent = "Please enter a target weight.";
+            msg.className = "msg warn";
+            return;
+        }
+        if (target < bar) {
+            msg.textContent = "That is lighter than the bar itself (" + bar + " lb).";
+            msg.className = "msg warn";
+            return;
+        }
+
+        var perSide = (target - bar) / 2;
+        var remaining = perSide;
+        var used = [];
+        PLATES.forEach(function (p) {
+            while (remaining + 0.0001 >= p) {
+                used.push(p);
+                remaining -= p;
+            }
+        });
+
+        var loaded = bar + 2 * (perSide - remaining);
+
+        /* Draw: end of bar, collar, plates (heaviest nearest the middle), bar tip */
+        var plates = document.createElement("div");
+        plates.className = "plates";
+        used.forEach(function (p) {
+            var plate = makeEl("div", String(p), "plate p" + String(p).replace(".", "-"));
+            plate.style.height = (50 + p * 1.5) + "px";
+            plates.appendChild(plate);
+        });
+        barbell.appendChild(makeEl("div", "", "bar-end"));
+        barbell.appendChild(makeEl("div", "", "collar"));
+        barbell.appendChild(plates);
+        barbell.appendChild(makeEl("div", "", "sleeve"));
+
+        if (remaining > 0.01) {
+            msg.textContent = "Closest weight you can load: " + loaded + " lb (the smallest plate is 2.5 lb).";
+            msg.className = "msg warn";
+        } else {
+            msg.textContent = loaded + " lb loaded. Nice!";
+            msg.className = "msg good";
+        }
+
+        if (used.length === 0) {
+            list.textContent = "Just the bar. No plates needed.";
+        } else {
+            var counts = {};
+            used.forEach(function (p) { counts[p] = (counts[p] || 0) + 1; });
+            var parts = Object.keys(counts).sort(function (a, b) { return b - a; }).map(function (p) {
+                return counts[p] + " &times; " + p + " lb";
+            });
+            list.innerHTML = "<strong>Each side:</strong> " + parts.join(", ");
+        }
+    }
+    document.getElementById("plateBtn").addEventListener("click", showPlates);
+
+    /* ---------- Step 3: PR log ---------- */
+    function loadLog() {
+        try {
+            var raw = localStorage.getItem(STORAGE_KEY);
+            return raw ? JSON.parse(raw) : [];
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function saveLog(entries) {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+            return true;
+        } catch (e) {
+            return false;
+        }
+    }
+
+    function bestFor(entries, lift) {
+        var best = 0;
+        entries.forEach(function (e) { if (e.lift === lift && e.e1rm > best) { best = e.e1rm; } });
+        return best;
+    }
+
+    function renderLog() {
+        var listEl = document.getElementById("logList");
+        clearElement(listEl);
+        var entries = loadLog();
+        if (entries.length === 0) {
+            listEl.appendChild(makeEl("li", "No lifts logged yet. Calculate a set, then save it here.", "empty"));
+            return;
+        }
+        entries.slice().reverse().forEach(function (e) {
+            var li = document.createElement("li");
+            li.appendChild(makeEl("strong", e.lift));
+            li.appendChild(document.createTextNode(": " + e.weight + " lb × " + e.reps + " reps → est. max " + e.e1rm + " lb (" + e.date + ")"));
+            if (e.e1rm === bestFor(entries, e.lift)) { li.appendChild(makeEl("span", "BEST", "badge")); }
+            listEl.appendChild(li);
+        });
+    }
+
+    document.getElementById("saveBtn").addEventListener("click", function () {
+        var msg = document.getElementById("logMsg");
+        msg.className = "msg";
+        if (!lastResult) {
+            msg.textContent = "Calculate a set in step 1 first.";
+            msg.className = "msg warn";
+            return;
+        }
+        var entries = loadLog();
+        var previousBest = bestFor(entries, lastResult.lift);
+        entries.push({
+            lift: lastResult.lift,
+            weight: lastResult.weight,
+            reps: lastResult.reps,
+            e1rm: lastResult.e1rm,
+            date: new Date().toLocaleDateString()
+        });
+        if (!saveLog(entries)) {
+            msg.textContent = "Your browser would not let me save the log.";
+            msg.className = "msg warn";
+            return;
+        }
+        if (lastResult.e1rm > previousBest && previousBest > 0) {
+            msg.textContent = "New PR for " + lastResult.lift + "! Up " + (lastResult.e1rm - previousBest) + " lb from your last best.";
+            msg.className = "msg good";
+        } else if (previousBest === 0) {
+            msg.textContent = "First " + lastResult.lift + " logged. Now you have a number to beat!";
+            msg.className = "msg good";
+        } else {
+            msg.textContent = "Logged. Your best " + lastResult.lift + " is still " + previousBest + " lb. Keep pushing.";
+        }
+        renderLog();
+    });
+
+    document.getElementById("clearBtn").addEventListener("click", function () {
+        if (confirm("Clear your whole PR log?")) {
+            saveLog([]);
+            document.getElementById("logMsg").textContent = "Log cleared.";
+            renderLog();
+        }
+    });
+
+    renderLog();
+    showPlates();
+</script>
+
+</body>
+</html>
